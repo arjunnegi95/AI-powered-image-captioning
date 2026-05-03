@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CaptionAI — Powered by GitHub Models</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">⌁</span>
+      <span class="logo-text">CaptionAI</span>
+    </div>
+    <div class="header-badge">
+      <span class="badge-dot" id="statusDot"></span>
+      <span class="badge-label" id="statusLabel">Checking…</span>
+    </div>
+  </header>
+
+  <!-- App Shell: left + right -->
+  <div class="app-shell">
+
+    <!-- ═══ LEFT PANEL ═══ -->
+    <div class="left-panel">
+      <div class="left-inner">
+
+        <div class="left-intro">
+          <p class="eyebrow">GitHub Models · GPT-4o Vision</p>
+          <h1 class="title">Turn any image<br /><em>into words.</em></h1>
+          <p class="subtitle">Drop a photo, pick a style, copy the result.</p>
+        </div>
+
+        <!-- Drop zone -->
+        <div class="upload-zone" id="dropZone">
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/gif,image/webp" hidden />
+          <div class="upload-idle" id="uploadIdle">
+            <div class="upload-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="36" height="36" rx="8" stroke="currentColor" stroke-width="2"/>
+                <circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="2"/>
+                <path d="M6 30l10-8 6 5 8-10 12 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M24 24v-10M20 18l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="upload-main">Drop your image here</p>
+            <p class="upload-sub">or <button class="link-btn" id="browseBtn">browse files</button></p>
+            <p class="upload-hint">JPEG · PNG · GIF · WebP · up to 10 MB</p>
+          </div>
+          <div class="upload-preview" id="uploadPreview" hidden>
+            <img id="previewImg" src="" alt="Preview" />
+            <button class="remove-btn" id="removeBtn" title="Remove image">✕</button>
+          </div>
+        </div>
+
+        <!-- Style selector -->
+        <div class="style-section">
+          <label class="section-label">Caption style</label>
+          <div class="style-grid">
+            <label class="style-option">
+              <input type="radio" name="style" value="descriptive" checked />
+              <span class="style-card">
+                <span class="style-name">Descriptive</span>
+                <span class="style-desc">Rich, detailed prose</span>
+              </span>
+            </label>
+            <label class="style-option">
+              <input type="radio" name="style" value="alt" />
+              <span class="style-card">
+                <span class="style-name">Alt Text</span>
+                <span class="style-desc">Accessibility focused</span>
+              </span>
+            </label>
+            <label class="style-option">
+              <input type="radio" name="style" value="social" />
+              <span class="style-card">
+                <span class="style-name">Social Media</span>
+                <span class="style-desc">Punchy + hashtags</span>
+              </span>
+            </label>
+            <label class="style-option">
+              <input type="radio" name="style" value="technical" />
+              <span class="style-card">
+                <span class="style-name">Technical</span>
+                <span class="style-desc">Objects & composition</span>
+              </span>
+            </label>
+            <label class="style-option">
+              <input type="radio" name="style" value="rawtext" />
+              <span class="style-card">
+                <span class="style-name">Raw Text</span>
+                <span class="style-desc">Extract text only</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Generate -->
+        <button class="generate-btn" id="generateBtn" disabled>
+          <span class="btn-inner">
+            <span class="btn-icon">✦</span>
+            <span class="btn-text">Generate Caption</span>
+          </span>
+          <span class="btn-loading" hidden>
+            <span class="spinner"></span>
+            <span>Captioning…</span>
+          </span>
+        </button>
+
+        <!-- Error -->
+        <div class="error-banner" id="errorBanner" hidden>
+          <span class="error-icon">⚠</span>
+          <span id="errorText"></span>
+        </div>
+
+        <p class="footer-note">Images are never stored on the server.</p>
+
+      </div>
+    </div>
+
+    <!-- ═══ RIGHT PANEL (slides in from right) ═══ -->
+    <div class="right-panel" id="rightPanel">
+      <div class="right-inner">
+
+        <div class="panel-topbar">
+          <div class="panel-meta">
+            <span class="panel-label">Generated caption</span>
+            <span class="word-count" id="wordCount"></span>
+          </div>
+          <div class="panel-actions">
+            <button class="copy-btn" id="copyBtn">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span>Copy all</span>
+            </button>
+            <button class="close-panel-btn" id="closePanelBtn" title="Dismiss">✕</button>
+          </div>
+        </div>
+
+        <!-- Only this part scrolls -->
+        <div class="panel-scroll">
+          <div class="result-box" id="resultBox"></div>
+        </div>
+
+        <div class="copy-toast" id="copyToast">Copied to clipboard ✓</div>
+      </div>
+    </div>
+
+  </div><!-- /app-shell -->
+
+  <script src="script.js"></script>
+</body>
+</html>
