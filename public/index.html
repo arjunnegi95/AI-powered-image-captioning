@@ -13,13 +13,12 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="grain"></div>
 
   <!-- Header -->
   <header class="site-header">
     <div class="logo">
-      <span class="logo-icon">⌁</span>
-      <span class="logo-text">CaptionAI</span>
+      <div class="logo-icon">⌁</div>
+      <span class="logo-text">Caption<span>AI</span></span>
     </div>
     <div class="header-badge">
       <span class="badge-dot" id="statusDot"></span>
@@ -27,17 +26,18 @@
     </div>
   </header>
 
-  <!-- App Shell: left + right -->
+  <!-- App Shell -->
   <div class="app-shell">
 
     <!-- ═══ LEFT PANEL ═══ -->
     <div class="left-panel">
       <div class="left-inner">
 
+        <!-- Intro -->
         <div class="left-intro">
-          <p class="eyebrow">AI-Powered · Vision</p>
+          <p class="eyebrow">AI Vision · Instant Results</p>
           <h1 class="title">Turn any image<br /><em>into words.</em></h1>
-          <p class="subtitle">Drop a photo, pick a style, copy the result.</p>
+          <p class="subtitle">Drop a photo, choose a style, and get a professional caption in seconds.</p>
         </div>
 
         <!-- Drop zone -->
@@ -46,10 +46,10 @@
           <div class="upload-idle" id="uploadIdle">
             <div class="upload-icon">
               <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="6" y="6" width="36" height="36" rx="8" stroke="currentColor" stroke-width="2"/>
-                <circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="2"/>
-                <path d="M6 30l10-8 6 5 8-10 12 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M24 24v-10M20 18l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="6" y="6" width="36" height="36" rx="8" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M6 30l10-8 6 5 8-10 12 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M24 24v-10M20 18l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
             <p class="upload-main">Drop your image here</p>
@@ -83,7 +83,7 @@
             <label class="style-option">
               <input type="radio" name="style" value="social" />
               <span class="style-card">
-                <span class="style-name">Social Media</span>
+                <span class="style-name">Social</span>
                 <span class="style-desc">Punchy + hashtags</span>
               </span>
             </label>
@@ -127,7 +127,7 @@
       </div>
     </div>
 
-    <!-- ═══ RIGHT PANEL (slides in from right) ═══ -->
+    <!-- ═══ RIGHT PANEL ═══ -->
     <div class="right-panel" id="rightPanel">
       <div class="right-inner">
 
@@ -148,7 +148,6 @@
           </div>
         </div>
 
-        <!-- Only this part scrolls -->
         <div class="panel-scroll">
           <div class="result-box" id="resultBox"></div>
         </div>
@@ -157,7 +156,7 @@
       </div>
     </div>
 
-  </div><!-- /app-shell -->
+  </div>
 
   <script src="script.js"></script>
 </body>
