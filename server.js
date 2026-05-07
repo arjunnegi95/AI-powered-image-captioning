@@ -36,7 +36,7 @@ app.post("/api/caption", upload.single("image"), async (req, res) => {
 
   const token = process.env.GITHUB_TOKEN;
   if (!token) {
-    return res.status(500).json({ error: "GITHUB_TOKEN is not configured on the server." });
+    return res.status(500).json({ error: "Server is not configured. Please contact the administrator." });
   }
 
   // Convert buffer → base64 data URI
@@ -70,10 +70,7 @@ app.post("/api/caption", upload.single("image"), async (req, res) => {
             {
               role: "user",
               content: [
-                {
-                  type: "text",
-                  text: systemPrompt,
-                },
+                { type: "text", text: systemPrompt },
                 {
                   type: "image_url",
                   image_url: {
@@ -92,9 +89,9 @@ app.post("/api/caption", upload.single("image"), async (req, res) => {
 
     if (!response.ok) {
       const errBody = await response.json().catch(() => ({}));
-      console.error("GitHub Models API error:", errBody);
+      console.error("Upstream error:", errBody);
       return res.status(response.status).json({
-        error: errBody?.error?.message || "GitHub Models API request failed.",
+        error: errBody?.error?.message || "Caption service request failed.",
       });
     }
 
@@ -102,7 +99,7 @@ app.post("/api/caption", upload.single("image"), async (req, res) => {
     const caption = data?.choices?.[0]?.message?.content?.trim();
 
     if (!caption) {
-      return res.status(500).json({ error: "No caption returned from the model." });
+      return res.status(500).json({ error: "No caption was returned. Please try again." });
     }
 
     return res.json({ caption });
@@ -116,7 +113,7 @@ app.post("/api/caption", upload.single("image"), async (req, res) => {
 app.get("/api/health", (req, res) => {
   res.json({
     status: "ok",
-    tokenConfigured: !!process.env.GITHUB_TOKEN,
+    ready: !!process.env.GITHUB_TOKEN,
   });
 });
 
@@ -127,6 +124,5 @@ app.get("*", (req, res) => {
 
 // ─── Start ────────────────────────────────────────────────────────────────────
 app.listen(PORT, () => {
-  console.log(`\n  ✦ Image Caption AI running at http://localhost:${PORT}`);
-  console.log(`  ✦ Token configured: ${!!process.env.GITHUB_TOKEN}\n`);
+  console.log(`\n  ✦ Caption Studio running at http://localhost:${PORT}\n`);
 });

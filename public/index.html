@@ -3,103 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CaptionAI — Intelligent Image Captioning</title>
+  <title>Caption Studio — Intelligent Image Captions</title>
+  <meta name="description" content="Generate professional captions, alt text, and social copy from any image in seconds." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- ─────────── HEADER ─────────── -->
   <header class="site-header">
-    <div class="logo">
-      <div class="logo-icon">⌁</div>
-      <span class="logo-text">Caption<span>AI</span></span>
-    </div>
-    <div class="header-badge">
-      <span class="badge-dot" id="statusDot"></span>
-      <span class="badge-label" id="statusLabel">Checking…</span>
+    <a href="/" class="logo" aria-label="Caption Studio home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+          <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5l-4 4v-4H6a2 2 0 0 1-2-2V6Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="logo-text">Caption<span>Studio</span></span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#styles">Caption Styles</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-right">
+      <div class="status-pill" title="Service status">
+        <span class="badge-dot" id="statusDot"></span>
+        <span id="statusLabel">Checking</span>
+      </div>
+      <a href="#app" class="header-cta">Launch app</a>
     </div>
   </header>
 
-  <!-- App Shell -->
-  <div class="app-shell">
+  <!-- ─────────── APP SHELL ─────────── -->
+  <main class="app-shell" id="app">
 
-    <!-- ═══ LEFT PANEL ═══ -->
-    <div class="left-panel">
+    <!-- LEFT: workspace -->
+    <section class="left-panel">
       <div class="left-inner">
 
-        <!-- Intro -->
-        <div class="left-intro">
-          <p class="eyebrow">AI Vision · Instant Results</p>
-          <h1 class="title">Turn any image<br /><em>into words.</em></h1>
-          <p class="subtitle">Drop a photo, choose a style, and get a professional caption in seconds.</p>
-        </div>
+        <header class="intro">
+          <span class="eyebrow">Image to Caption</span>
+          <h1 class="title">Captions, written <em>beautifully</em>.</h1>
+          <p class="subtitle">
+            Upload any image and instantly generate polished captions, accessible alt text, or social-ready copy — crafted for clarity and tone.
+          </p>
+        </header>
 
-        <!-- Drop zone -->
+        <!-- Upload -->
         <div class="upload-zone" id="dropZone">
           <input type="file" id="fileInput" accept="image/jpeg,image/png,image/gif,image/webp" hidden />
+
           <div class="upload-idle" id="uploadIdle">
-            <div class="upload-icon">
-              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="6" y="6" width="36" height="36" rx="8" stroke="currentColor" stroke-width="1.8"/>
-                <circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.8"/>
-                <path d="M6 30l10-8 6 5 8-10 12 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M24 24v-10M20 18l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <div class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M24 32V18M17 25l7-7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="8" y="8" width="32" height="32" rx="6" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
               </svg>
             </div>
-            <p class="upload-main">Drop your image here</p>
-            <p class="upload-sub">or <button class="link-btn" id="browseBtn">browse files</button></p>
-            <p class="upload-hint">JPEG · PNG · GIF · WebP · up to 10 MB</p>
+            <div class="upload-main">Drop an image here</div>
+            <div class="upload-sub">
+              or <button type="button" class="link-btn" id="browseBtn">browse your files</button>
+            </div>
+            <div class="upload-hint">JPEG · PNG · GIF · WEBP — up to 10 MB</div>
           </div>
+
           <div class="upload-preview" id="uploadPreview" hidden>
-            <img id="previewImg" src="" alt="Preview" />
-            <button class="remove-btn" id="removeBtn" title="Remove image">✕</button>
+            <img id="previewImg" alt="Selected upload preview" />
+            <button type="button" class="remove-btn" id="removeBtn" aria-label="Remove image">✕</button>
           </div>
         </div>
 
-        <!-- Style selector -->
-        <div class="style-section">
-          <label class="section-label">Caption style</label>
+        <!-- Style picker -->
+        <div id="styles">
+          <span class="section-label">Caption style</span>
           <div class="style-grid">
             <label class="style-option">
               <input type="radio" name="style" value="descriptive" checked />
-              <span class="style-card">
-                <span class="style-name">Descriptive</span>
-                <span class="style-desc">Rich, detailed prose</span>
-              </span>
+              <div class="style-card">
+                <div class="style-name">Descriptive</div>
+                <div class="style-desc">Rich, vivid prose</div>
+              </div>
             </label>
             <label class="style-option">
               <input type="radio" name="style" value="alt" />
-              <span class="style-card">
-                <span class="style-name">Alt Text</span>
-                <span class="style-desc">Accessibility focused</span>
-              </span>
+              <div class="style-card">
+                <div class="style-name">Alt Text</div>
+                <div class="style-desc">Accessibility</div>
+              </div>
             </label>
             <label class="style-option">
               <input type="radio" name="style" value="social" />
-              <span class="style-card">
-                <span class="style-name">Social</span>
-                <span class="style-desc">Punchy + hashtags</span>
-              </span>
+              <div class="style-card">
+                <div class="style-name">Social</div>
+                <div class="style-desc">Punchy + tags</div>
+              </div>
             </label>
             <label class="style-option">
               <input type="radio" name="style" value="technical" />
-              <span class="style-card">
-                <span class="style-name">Technical</span>
-                <span class="style-desc">Objects & composition</span>
-              </span>
+              <div class="style-card">
+                <div class="style-name">Technical</div>
+                <div class="style-desc">Composition</div>
+              </div>
             </label>
             <label class="style-option">
               <input type="radio" name="style" value="rawtext" />
-              <span class="style-card">
-                <span class="style-name">Raw Text</span>
-                <span class="style-desc">Extract text only</span>
-              </span>
+              <div class="style-card">
+                <div class="style-name">Raw Text</div>
+                <div class="style-desc">Extract only</div>
+              </div>
             </label>
           </div>
         </div>
@@ -107,46 +123,70 @@
         <!-- Generate -->
         <button class="generate-btn" id="generateBtn" disabled>
           <span class="btn-inner">
-            <span class="btn-icon">✦</span>
-            <span class="btn-text">Generate Caption</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Generate caption
           </span>
-          <span class="btn-loading" hidden>
-            <span class="spinner"></span>
-            <span>Captioning…</span>
+          <span class="btn-loading">
+            <span class="spinner"></span> Working on it…
           </span>
         </button>
 
         <!-- Error -->
         <div class="error-banner" id="errorBanner" hidden>
-          <span class="error-icon">⚠</span>
+          <span class="error-icon" aria-hidden="true">!</span>
           <span id="errorText"></span>
         </div>
 
-        <p class="footer-note">Images are never stored on the server.</p>
+        <!-- Feature strip -->
+        <section id="features" class="feature-strip">
+          <div class="feature">
+            <div class="f-icon">⚡</div>
+            <div>
+              <div class="f-title">Instant results</div>
+              <div class="f-desc">Captions in under five seconds.</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="f-icon">🔒</div>
+            <div>
+              <div class="f-title">Private by design</div>
+              <div class="f-desc">Images are never stored.</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="f-icon">✦</div>
+            <div>
+              <div class="f-title">Five tones</div>
+              <div class="f-desc">From accessible to social-ready.</div>
+            </div>
+          </div>
+        </section>
 
+        <p class="footer-note">Built for creators, editors, and accessibility teams.</p>
       </div>
-    </div>
+    </section>
 
-    <!-- ═══ RIGHT PANEL ═══ -->
-    <div class="right-panel" id="rightPanel">
+    <!-- RIGHT: result panel -->
+    <aside class="right-panel" id="rightPanel" aria-label="Generated caption">
       <div class="right-inner">
-
-        <div class="panel-topbar">
+        <header class="panel-topbar">
           <div class="panel-meta">
-            <span class="panel-label">Generated caption</span>
+            <span class="panel-label">Caption</span>
             <span class="word-count" id="wordCount"></span>
           </div>
           <div class="panel-actions">
             <button class="copy-btn" id="copyBtn">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke="currentColor" stroke-width="2"/>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke="currentColor" stroke-width="1.8"/>
               </svg>
               <span>Copy all</span>
             </button>
-            <button class="close-panel-btn" id="closePanelBtn" title="Dismiss">✕</button>
+            <button class="close-panel-btn" id="closePanelBtn" aria-label="Close panel">✕</button>
           </div>
-        </div>
+        </header>
 
         <div class="panel-scroll">
           <div class="result-box" id="resultBox"></div>
@@ -154,9 +194,104 @@
 
         <div class="copy-toast" id="copyToast">Copied to clipboard ✓</div>
       </div>
+    </aside>
+  </main>
+
+  <!-- ─────────── HOW IT WORKS ─────────── -->
+  <section id="how" class="info-section">
+    <div class="info-inner">
+      <span class="eyebrow">How it works</span>
+      <h2 class="info-title">Three steps to a perfect caption.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Upload</h3>
+          <p>Drop in any image up to 10 MB. We support JPEG, PNG, GIF, and WebP.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Choose a tone</h3>
+          <p>Pick descriptive prose, accessible alt text, social copy, or technical detail.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Copy & ship</h3>
+          <p>Refined captions ready to paste into your CMS, post, or design file.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── FAQ ─────────── -->
+  <section id="faq" class="info-section alt">
+    <div class="info-inner narrow">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="info-title">Frequently asked.</h2>
+      <details class="faq-item" open>
+        <summary>Are my images stored anywhere?</summary>
+        <p>No. Images are processed in memory and discarded immediately after the caption is returned.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What file types are supported?</summary>
+        <p>JPEG, PNG, GIF, and WebP, up to 10 MB per file.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I use the captions commercially?</summary>
+        <p>Yes — generated captions are yours to use, edit, and publish however you like.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does it work for screenshots with text?</summary>
+        <p>Use the <strong>Raw Text</strong> style to extract text exactly as it appears in the image.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ─────────── FOOTER ─────────── -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+              <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5l-4 4v-4H6a2 2 0 0 1-2-2V6Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="logo-text">Caption<span>Studio</span></span>
+        </div>
+        <p class="footer-tagline">Beautiful captions for every image.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#styles">Caption styles</a>
+        <a href="#how">How it works</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#faq">FAQ</a>
+        <a href="#">Documentation</a>
+        <a href="#">Changelog</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
     </div>
 
-  </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Caption Studio. All rights reserved.</span>
+      <div class="footer-social">
+        <a href="#" aria-label="Twitter">Twitter</a>
+        <a href="#" aria-label="GitHub">GitHub</a>
+        <a href="#" aria-label="Contact">Contact</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>

@@ -1,38 +1,42 @@
-/* ─── State ──────────────────────────────────────────────────────────────── */
+/* ─── State ──────────────────────────────────────────────────────────── */
 let selectedFile = null;
 
-/* ─── Elements ───────────────────────────────────────────────────────────── */
-const appShell     = document.querySelector(".app-shell");
-const dropZone     = document.getElementById("dropZone");
-const fileInput    = document.getElementById("fileInput");
-const browseBtn    = document.getElementById("browseBtn");
-const uploadIdle   = document.getElementById("uploadIdle");
-const uploadPreview= document.getElementById("uploadPreview");
-const previewImg   = document.getElementById("previewImg");
-const removeBtn    = document.getElementById("removeBtn");
-const generateBtn  = document.getElementById("generateBtn");
-const rightPanel   = document.getElementById("rightPanel");
-const closePanelBtn= document.getElementById("closePanelBtn");
-const resultBox    = document.getElementById("resultBox");
-const copyBtn      = document.getElementById("copyBtn");
-const copyToast    = document.getElementById("copyToast");
-const errorBanner  = document.getElementById("errorBanner");
-const errorText    = document.getElementById("errorText");
-const wordCount    = document.getElementById("wordCount");
-const statusDot    = document.getElementById("statusDot");
-const statusLabel  = document.getElementById("statusLabel");
+/* ─── Elements ───────────────────────────────────────────────────────── */
+const appShell      = document.querySelector(".app-shell");
+const dropZone      = document.getElementById("dropZone");
+const fileInput     = document.getElementById("fileInput");
+const browseBtn     = document.getElementById("browseBtn");
+const uploadIdle    = document.getElementById("uploadIdle");
+const uploadPreview = document.getElementById("uploadPreview");
+const previewImg    = document.getElementById("previewImg");
+const removeBtn     = document.getElementById("removeBtn");
+const generateBtn   = document.getElementById("generateBtn");
+const rightPanel    = document.getElementById("rightPanel");
+const closePanelBtn = document.getElementById("closePanelBtn");
+const resultBox     = document.getElementById("resultBox");
+const copyBtn       = document.getElementById("copyBtn");
+const copyToast     = document.getElementById("copyToast");
+const errorBanner   = document.getElementById("errorBanner");
+const errorText     = document.getElementById("errorText");
+const wordCount     = document.getElementById("wordCount");
+const statusDot     = document.getElementById("statusDot");
+const statusLabel   = document.getElementById("statusLabel");
 
-/* ─── Health check ───────────────────────────────────────────────────────── */
+/* ─── Year in footer ─────────────────────────────────────────────────── */
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* ─── Health check ───────────────────────────────────────────────────── */
 async function checkHealth() {
   try {
     const res  = await fetch("/api/health");
     const data = await res.json();
-    if (data.status === "ok" && data.tokenConfigured) {
+    if (data.status === "ok" && data.ready) {
       statusDot.classList.add("online");
-      statusLabel.textContent = "API ready";
+      statusLabel.textContent = "Service ready";
     } else {
       statusDot.classList.add("offline");
-      statusLabel.textContent = data.tokenConfigured ? "Server error" : "Token missing";
+      statusLabel.textContent = data.ready ? "Service error" : "Not configured";
     }
   } catch {
     statusDot.classList.add("offline");
@@ -41,20 +45,18 @@ async function checkHealth() {
 }
 checkHealth();
 
-/* ─── Right panel open / close ───────────────────────────────────────────── */
+/* ─── Right panel open / close ───────────────────────────────────────── */
 function openPanel() {
   rightPanel.classList.add("open");
   appShell.classList.add("panel-open");
 }
-
 function closePanel() {
   rightPanel.classList.remove("open");
   appShell.classList.remove("panel-open");
 }
-
 closePanelBtn.addEventListener("click", closePanel);
 
-/* ─── Drag & drop ────────────────────────────────────────────────────────── */
+/* ─── Drag & drop ────────────────────────────────────────────────────── */
 dropZone.addEventListener("dragover", (e) => {
   e.preventDefault();
   dropZone.classList.add("drag-over");
@@ -67,7 +69,7 @@ dropZone.addEventListener("drop", (e) => {
   if (file) handleFileSelect(file);
 });
 
-/* ─── Click to browse ────────────────────────────────────────────────────── */
+/* ─── Click to browse ────────────────────────────────────────────────── */
 dropZone.addEventListener("click", (e) => {
   if (e.target === removeBtn || removeBtn.contains(e.target)) return;
   if (!selectedFile) fileInput.click();
@@ -80,7 +82,7 @@ fileInput.addEventListener("change", () => {
   if (fileInput.files[0]) handleFileSelect(fileInput.files[0]);
 });
 
-/* ─── File handling ──────────────────────────────────────────────────────── */
+/* ─── File handling ──────────────────────────────────────────────────── */
 function handleFileSelect(file) {
   const allowed = ["image/jpeg", "image/png", "image/gif", "image/webp"];
   if (!allowed.includes(file.type)) {
@@ -106,12 +108,11 @@ function handleFileSelect(file) {
   reader.readAsDataURL(file);
 }
 
-/* ─── Remove image ───────────────────────────────────────────────────────── */
+/* ─── Remove image ───────────────────────────────────────────────────── */
 removeBtn.addEventListener("click", (e) => {
   e.stopPropagation();
   resetUpload();
 });
-
 function resetUpload() {
   selectedFile = null;
   previewImg.src = "";
@@ -123,7 +124,7 @@ function resetUpload() {
   hideError();
 }
 
-/* ─── Generate ───────────────────────────────────────────────────────────── */
+/* ─── Generate ───────────────────────────────────────────────────────── */
 generateBtn.addEventListener("click", async () => {
   if (!selectedFile) return;
 
@@ -141,19 +142,14 @@ generateBtn.addEventListener("click", async () => {
     try {
       res = await fetch("/api/caption", { method: "POST", body: formData });
     } catch {
-      throw new Error(
-        'Cannot reach the server. Run "npm start" and open http://localhost:3000'
-      );
+      throw new Error("Cannot reach the server. Please try again in a moment.");
     }
 
     let data;
     try {
       data = await res.json();
     } catch {
-      throw new Error(
-        `Server returned an unexpected response (HTTP ${res.status}). ` +
-        "Make sure you're visiting http://localhost:3000."
-      );
+      throw new Error(`Unexpected response from server (HTTP ${res.status}).`);
     }
 
     if (!res.ok || data.error) {
@@ -168,7 +164,7 @@ generateBtn.addEventListener("click", async () => {
   }
 });
 
-/* ─── Copy ───────────────────────────────────────────────────────────────── */
+/* ─── Copy ───────────────────────────────────────────────────────────── */
 copyBtn.addEventListener("click", async () => {
   const text = resultBox.textContent;
   if (!text) return;
@@ -191,30 +187,23 @@ copyBtn.addEventListener("click", async () => {
   }, 2000);
 });
 
-/* ─── UI helpers ─────────────────────────────────────────────────────────── */
+/* ─── UI helpers ─────────────────────────────────────────────────────── */
 function setLoading(on) {
   generateBtn.classList.toggle("loading", on);
   generateBtn.disabled = on;
-  generateBtn.querySelector(".btn-loading").hidden = !on;
-  generateBtn.querySelector(".btn-inner").hidden = on;
   if (!on) generateBtn.disabled = !selectedFile;
 }
 
 function showResult(caption) {
-  // Update text
   resultBox.textContent = caption;
-
-  // Re-trigger the fade-up animation
   resultBox.style.animation = "none";
-  void resultBox.offsetHeight; // force reflow so animation restarts
+  void resultBox.offsetHeight;
   resultBox.style.animation = "";
 
   const words = caption.trim().split(/\s+/).length;
   wordCount.textContent = `${words} word${words !== 1 ? "s" : ""}`;
 
   openPanel();
-
-  // Scroll output to top (helpful when switching between long and short captions)
   setTimeout(() => {
     document.querySelector(".panel-scroll").scrollTop = 0;
   }, 50);
@@ -224,7 +213,6 @@ function showError(msg) {
   errorText.textContent = msg;
   errorBanner.hidden = false;
 }
-
 function hideError() {
   errorBanner.hidden = true;
   errorText.textContent = "";
